@@ -71,7 +71,7 @@ function render() {
   const filtered = orders;
   $('ordersBody').innerHTML = filtered.map(o => `<tr>
     <td><span class="badge ${o.active?'active':'paused'}">${o.active?'Activa':'Pausada'}</span></td>
-    <td class="customer">${esc(o.client)}${distributorOf(o) !== DISTRIBUTOR ? `<small>${esc(distributorOf(o))}</small>` : ''}</td><td>${esc(o.executionWeekday || 'Martes')}</td><td>${esc(o.loadWeekday || o.weekday)}</td>
+    <td class="customer">${esc(o.client)}</td><td>${esc(o.executionWeekday || 'Martes')}</td><td>${esc(o.loadWeekday || o.weekday)}</td>
     <td class="product">${esc(o.flower)}<small>${esc(o.description || o.color || 'Sin descripción')} ${o.boxType ? `· ${esc(o.boxType)}` : ''}</small></td>
     <td class="num">${o.boxes}</td><td class="num">${esc(o.pack || '—')}</td><td class="num">${o.stems}</td>
     <td>${formatDate(o.startDate)}${o.endDate ? ` → ${formatDate(o.endDate)}` : ' → Indefinida'}</td>
