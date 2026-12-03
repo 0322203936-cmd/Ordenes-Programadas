@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'ordenes-automaticas.v1';
 const RUNS_KEY = 'ordenes-automaticas.runs.v1';
-const DISTRIBUTOR = 'PACIFICA PRODUCE FARMS';
+const DISTRIBUTOR = 'PACIFICA PRODUCE FARMS'; // default; each order can have its own (typed as in POSCO)
+const distributorOf = (order) => String(order?.distributor ?? '').trim() || DISTRIBUTOR;
 const demoOrders = [
   { client:'Operers', description:'1 x 15 Matricaria Daisy', executionWeekday:'Martes', loadWeekday:'Viernes', flower:'Matricaria', color:'Daisy', boxes:1, stems:15, boxType:'' },
   { client:'Dr Delphinium', description:'3 x 15 Burgundy Snaps', executionWeekday:'Martes', loadWeekday:'Viernes', flower:'Burgundy Snaps', color:'', boxes:3, stems:15, boxType:'' },
@@ -16,7 +17,7 @@ function buildDescription(order) { return `${order.boxes} x ${order.stems} ${ord
 function normalizeOrder(order) {
   const loadWeekday = order.loadWeekday || order.weekday || 'Viernes';
   const client = order.client || order.customer || '';
-  return { ...order, distributor:DISTRIBUTOR, client, customer:order.client ? (order.customer || 'WHOLESALE') : 'WHOLESALE', executionWeekday:order.executionWeekday || 'Martes', loadWeekday, weekday:loadWeekday, pack:order.pack ?? '', description:order.description || buildDescription(order) };
+  return { ...order, distributor:distributorOf(order), client, customer:order.client ? (order.customer || 'WHOLESALE') : 'WHOLESALE', executionWeekday:order.executionWeekday || 'Martes', loadWeekday, weekday:loadWeekday, pack:order.pack ?? '', description:order.description || buildDescription(order) };
 }
 function loadOrders() {
   try {
@@ -70,7 +71,7 @@ function render() {
   const filtered = orders;
   $('ordersBody').innerHTML = filtered.map(o => `<tr>
     <td><span class="badge ${o.active?'active':'paused'}">${o.active?'Activa':'Pausada'}</span></td>
-    <td class="customer">${esc(o.client)}</td><td>${esc(o.executionWeekday || 'Martes')}</td><td>${esc(o.loadWeekday || o.weekday)}</td>
+    <td class="customer">${esc(o.client)}${distributorOf(o) !== DISTRIBUTOR ? `<small>${esc(distributorOf(o))}</small>` : ''}</td><td>${esc(o.executionWeekday || 'Martes')}</td><td>${esc(o.loadWeekday || o.weekday)}</td>
     <td class="product">${esc(o.flower)}<small>${esc(o.description || o.color || 'Sin descripción')} ${o.boxType ? `· ${esc(o.boxType)}` : ''}</small></td>
     <td class="num">${o.boxes}</td><td class="num">${esc(o.pack || '—')}</td><td class="num">${o.stems}</td>
     <td>${formatDate(o.startDate)}${o.endDate ? ` → ${formatDate(o.endDate)}` : ' → Indefinida'}</td>
@@ -108,7 +109,9 @@ function updateDerivedFields() {
 function openForm(order) {
   $('dialogTitle').textContent = order ? 'Editar orden' : 'Nueva orden';
   $('orderId').value = order?.id || '';
-  $('distributor').value = DISTRIBUTOR;
+  $('distributor').value = distributorOf(order);
+  // suggestions: the default plus the distributors already used in other orders
+  $('distributorList').innerHTML = [...new Set([DISTRIBUTOR, ...orders.map(distributorOf)])].map(d => `<option value="${esc(d)}"></option>`).join('');
   $('client').value = order?.client ?? '';
   $('customer').value = order?.customer || 'WHOLESALE';
   $('description').value = order?.description ?? '';
@@ -217,7 +220,7 @@ $('orderForm').addEventListener('submit', (event) => {
   const boxes = Number(data.boxes), stems = Number(data.stems);
   if (!Number.isInteger(boxes) || boxes < 1 || !Number.isInteger(stems) || stems < 1) return alert('Cajas y Stems deben ser números enteros mayores que cero.');
   if (data.endDate && data.endDate < data.startDate) return alert('La fecha final no puede ser anterior a la fecha de inicio.');
-  const order = { id:data.orderId || crypto.randomUUID(), distributor:DISTRIBUTOR, client:data.client.trim(), customer:data.customer.trim() || 'WHOLESALE', description:data.description.trim(), orderNo:buildOrderNo(data.client.trim(), data.startDate), executionWeekday:data.executionWeekday, loadWeekday:data.loadWeekday, weekday:data.loadWeekday, flower:data.flower.trim(), color:'', boxes, pack:data.pack.trim(), stems, boxType:'', startDate:data.startDate, endDate:data.endDate, active:$('active').checked };
+  const order = { id:data.orderId || crypto.randomUUID(), distributor:distributorOf({ distributor:$('distributor').value }), client:data.client.trim(), customer:data.customer.trim() || 'WHOLESALE', description:data.description.trim(), orderNo:buildOrderNo(data.client.trim(), data.startDate), executionWeekday:data.executionWeekday, loadWeekday:data.loadWeekday, weekday:data.loadWeekday, flower:data.flower.trim(), color:'', boxes, pack:data.pack.trim(), stems, boxType:'', startDate:data.startDate, endDate:data.endDate, active:$('active').checked };
   const index=orders.findIndex(o=>o.id===order.id); if(index>=0) orders[index]=order; else orders.push(order);
   saveOrders(); $('orderDialog').close(); render();
 });

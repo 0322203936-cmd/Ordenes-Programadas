@@ -41,7 +41,8 @@
       <div class="form-section">
         <div class="form-section-title"><span>1</span><div><h3>Datos POSCO</h3><p>Información que llevará la orden automática.</p></div></div>
         <div class="form-grid">
-          <label>Distribuidor<input id="distributor" value="PACIFICA PRODUCE FARMS" readonly></label>
+          <label>Distribuidor<input id="distributor" value="PACIFICA PRODUCE FARMS" list="distributorList" placeholder="PACIFICA PRODUCE FARMS" title="Por omisión PACIFICA PRODUCE FARMS. Escríbelo igual que en POSCO."></label>
+          <datalist id="distributorList"><option value="PACIFICA PRODUCE FARMS"></option></datalist>
           <label>Cliente<input id="client" required placeholder="Ej. Allan Flowers"></label>
           <label>Cust Name<input id="customer" value="WHOLESALE" placeholder="WHOLESALE"></label>
           <label>Descripción<input id="description" required placeholder="Ej. 1 x 15 Matricaria Daisy"></label>

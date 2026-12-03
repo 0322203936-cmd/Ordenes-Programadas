@@ -18,7 +18,7 @@ export function buildWorkbook(orders, templatePath) {
     sheet[XLSX.utils.encode_cell({ r: templateRow, c: column })] || {}
   );
   const rows = orders.filter((order) => order.active !== false && order.startDate).map((order) => [
-    'PACIFICA PRODUCE FARMS',
+    esc(order.distributor) || 'PACIFICA PRODUCE FARMS', // each order's own distributor (default Pacifica)
     esc(order.customer) || 'WHOLESALE',
     esc(order.description),
     esc(order.orderNo) || `${esc(order.client)} - ${order.startDate.split('-').reverse().join('/')}`,
