@@ -24,6 +24,10 @@
       {
         "loadDate": "2026-11-26",
         "at": "2026-11-21T20:42:18.469Z"
+      },
+      {
+        "loadDate": "2026-12-03",
+        "at": "2026-11-24T15:18:27.143Z"
       }
     ]
   },
@@ -52,12 +56,16 @@
       {
         "loadDate": "2026-11-26",
         "at": "2026-11-21T20:42:18.469Z"
+      },
+      {
+        "loadDate": "2026-12-03",
+        "at": "2026-11-24T15:18:27.143Z"
       }
     ]
   },
   {
     "id": "52f9e1dd-438c-433a-82ad-db1a69c8909a",
-    "distributor": "PACIFICA PRODUCE FARMS",
+    "distributor": "Galleria Farms",
     "client": "Americana Farms",
     "customer": "AMERICANA FARMS VISTA",
     "description": "WHITE SELECT FEVERFEW DAISY X 12 BUNCH",
@@ -73,19 +81,11 @@
     "boxType": "",
     "startDate": "2026-12-12",
     "endDate": "",
-    "active": true,
-    "lastProcessedLoadDate": "2026-12-05",
-    "lastProcessedAt": "2026-11-24T15:18:27.143Z",
-    "processedHistory": [
-      {
-        "loadDate": "2026-11-28",
-        "at": "2026-11-21T20:42:18.469Z"
-      }
-    ]
+    "active": true
   },
   {
     "id": "c367c292-b980-4f79-9225-fbf28121f0ef",
-    "distributor": "PACIFICA PRODUCE FARMS",
+    "distributor": "Galleria Farms",
     "client": "Americana Farms",
     "customer": "AMERICANA FARMS VISTA",
     "description": "25PK WHITE DAISY FEVERFEW",
@@ -101,14 +101,6 @@
     "boxType": "",
     "startDate": "2026-12-12",
     "endDate": "",
-    "active": true,
-    "lastProcessedLoadDate": "2026-12-05",
-    "lastProcessedAt": "2026-11-24T15:18:27.143Z",
-    "processedHistory": [
-      {
-        "loadDate": "2026-11-28",
-        "at": "2026-11-21T20:42:18.469Z"
-      }
-    ]
+    "active": true
   }
 ]
