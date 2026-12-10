@@ -109,9 +109,13 @@ try {
   await fileInput.setInputFiles(uploadPath);
   const mode = modal.locator('select[name="upload_mode"]');
   if (!(await mode.count())) throw new Error('No se encontró el selector Formato en el diálogo Import excel.');
-  await mode.selectOption('pacifica2');
+  // Formato "Multiple Distribuidores" (before: "Pacifica - Andres Terriquez"); picked by its text, the value may change
+  const options = await mode.locator('option').evaluateAll(els => els.map(o => ({ value: o.value, text: (o.textContent || '').trim() })));
+  const wanted = options.find(o => /m[uú]ltiples?\s+distribuidores/i.test(o.text));
+  if (!wanted) throw new Error(`No está el formato "Multiple Distribuidores" en POSCO. Opciones: ${options.map(o => o.text).filter(Boolean).join(', ')}.`);
+  await mode.selectOption(wanted.value);
   const selectedMode = esc(await mode.locator('option:checked').textContent());
-  if (!/Pacifica\s*-\s*Andres Terriquez/i.test(selectedMode)) {
+  if (!/m[uú]ltiples?\s+distribuidores/i.test(selectedMode)) {
     throw new Error(`Formato POSCO incorrecto: ${selectedMode || 'sin selección'}.`);
   }
   console.log(`Archivo cargado y formato seleccionado: ${selectedMode}.`);
