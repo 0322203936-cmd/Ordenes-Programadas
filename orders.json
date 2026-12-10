@@ -28,6 +28,10 @@
       {
         "loadDate": "2026-12-03",
         "at": "2026-11-24T15:18:27.143Z"
+      },
+      {
+        "loadDate": "2026-12-10",
+        "at": "2026-12-03T15:41:22.815Z"
       }
     ]
   },
@@ -60,6 +64,10 @@
       {
         "loadDate": "2026-12-03",
         "at": "2026-11-24T15:18:27.143Z"
+      },
+      {
+        "loadDate": "2026-12-10",
+        "at": "2026-12-03T15:41:22.815Z"
       }
     ]
   },
@@ -83,7 +91,13 @@
     "endDate": "",
     "active": true,
     "lastProcessedLoadDate": "2026-12-12",
-    "lastProcessedAt": "2026-12-03T15:41:22.815Z"
+    "lastProcessedAt": "2026-12-03T15:41:22.815Z",
+    "processedHistory": [
+      {
+        "loadDate": "2026-12-12",
+        "at": "2026-12-03T15:41:22.815Z"
+      }
+    ]
   },
   {
     "id": "c367c292-b980-4f79-9225-fbf28121f0ef",
@@ -105,6 +119,12 @@
     "endDate": "",
     "active": true,
     "lastProcessedLoadDate": "2026-12-12",
-    "lastProcessedAt": "2026-12-03T15:41:22.815Z"
+    "lastProcessedAt": "2026-12-03T15:41:22.815Z",
+    "processedHistory": [
+      {
+        "loadDate": "2026-12-12",
+        "at": "2026-12-03T15:41:22.815Z"
+      }
+    ]
   }
 ]
