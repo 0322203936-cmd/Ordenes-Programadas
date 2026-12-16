@@ -32,42 +32,10 @@
       {
         "loadDate": "2026-12-10",
         "at": "2026-12-03T15:41:22.815Z"
-      }
-    ]
-  },
-  {
-    "id": "003edc88-4289-4164-9fae-af78d33b16ff",
-    "distributor": "PACIFICA PRODUCE FARMS",
-    "client": "Dr. Delphinium",
-    "customer": "WHOLESALE",
-    "description": "WS SNAPDRAGON BURGANDY 10 ST PK 15",
-    "orderNo": "Dr. Delphinium - 24/12/2026",
-    "executionWeekday": "Martes",
-    "loadWeekday": "Jueves",
-    "weekday": "Jueves",
-    "flower": "SNAPDRAGON",
-    "color": "",
-    "boxes": 3,
-    "pack": "15",
-    "stems": 10,
-    "boxType": "",
-    "startDate": "2026-12-24",
-    "endDate": "",
-    "active": true,
-    "lastProcessedLoadDate": "2026-12-17",
-    "lastProcessedAt": "2026-12-10T16:59:45.068Z",
-    "processedHistory": [
-      {
-        "loadDate": "2026-11-26",
-        "at": "2026-11-21T20:42:18.469Z"
       },
       {
-        "loadDate": "2026-12-03",
-        "at": "2026-11-24T15:18:27.143Z"
-      },
-      {
-        "loadDate": "2026-12-10",
-        "at": "2026-12-03T15:41:22.815Z"
+        "loadDate": "2026-12-17",
+        "at": "2026-12-10T16:59:45.068Z"
       }
     ]
   },
@@ -96,6 +64,10 @@
       {
         "loadDate": "2026-12-12",
         "at": "2026-12-03T15:41:22.815Z"
+      },
+      {
+        "loadDate": "2026-12-19",
+        "at": "2026-12-10T16:59:45.068Z"
       }
     ]
   },
@@ -124,6 +96,10 @@
       {
         "loadDate": "2026-12-12",
         "at": "2026-12-03T15:41:22.815Z"
+      },
+      {
+        "loadDate": "2026-12-19",
+        "at": "2026-12-10T16:59:45.068Z"
       }
     ]
   }
